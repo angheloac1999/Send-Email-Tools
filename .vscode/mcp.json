@@ -1,0 +1,15 @@
+{
+	"servers": {
+		"email-local": {
+			"type": "stdio",
+			"command": "npx",
+			"args": [
+				"-y",
+				"node",
+				"C:/Users/Usuario/OneDrive - Escuela Superior Politécnica del Litoral/Documentos/Bootcamp/Modulo6/Email-Management-MCP/dist/main.js"
+			]
+		}
+	},
+	
+	"inputs": []
+}

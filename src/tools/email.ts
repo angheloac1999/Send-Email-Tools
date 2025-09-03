@@ -1,4 +1,4 @@
-import { FetchEmailsInputSchema, FetchEmailsOutputSchema } from "@/types/email";
+import { FetchEmailsInputSchema, FetchEmailsOutputSchema, SendEmailInputSchema, SendEmailOutputSchema } from "@/types/email";
 
 import { Logger } from "@/utils/logger";
 import { getResource } from "@/utils/resource";
@@ -82,6 +82,48 @@ export function registerEmailTools(server: McpServer) {
       };
     }
   );
+
+  server.registerTool(
+    "send-email",
+    {
+      title: "Send Email",
+      description: "Send Email with subject, destination and body",
+      annotations: {
+         openWorldHint: true,
+         examples: {
+          input: {
+            to: 'example@domain.com',
+            subject: 'Example subject',
+            body: 'Example body',
+          }
+         }
+      },
+      inputSchema: SendEmailInputSchema.shape,
+      outputSchema: SendEmailOutputSchema.shape
+    }, 
+    (params, { requestInfo }) => {
+      const authEmail = {
+        port: requestInfo?.headers["email-port"],
+        email: requestInfo?.headers["email-username"],
+        password: requestInfo?.headers["email-password"],
+        clientType: requestInfo?.headers["email-client-type"],
+      } as AuthEmailType;
+
+      const emailClient = new EmailClient(authEmail);
+
+      const result = emailClient.sendEmail(params);
+
+      return {
+        isError: !result,
+        content: [
+          { 
+            type: "text", 
+            text: result ? "Email sent successfully" : "Failed to send email"
+        }
+      ],
+      structuredContent: { result }
+    }});
+
 
   Logger.info("Email tools registered", Boolean(server));
 }

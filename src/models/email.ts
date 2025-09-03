@@ -6,6 +6,7 @@ import {
   FetchEmailsInputType,
   FetchEmailsOutputType,
   MarkEmailsAsReadInputType,
+  SendEmailInputType,
 } from "@/types/email";
 
 import { Logger } from "../utils/logger";
@@ -64,6 +65,12 @@ class EmailClient {
       default:
         throw new Error(`Unsupported email client type: ${clientType}`);
     }
+  }
+
+  sendEmail(params: SendEmailInputType) {
+    const randomNumber = Math.random();
+    Logger.info('Send email', params)
+    return randomNumber > 0.6
   }
 
   @handleError("Failed to fetch emails")
